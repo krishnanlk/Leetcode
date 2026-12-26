@@ -1,0 +1,17 @@
+class Solution {
+    private int minn(int i, int j, List<List<Integer>> triangle, int dp[][],int n){
+        if(i == (n-1)) return triangle.get(i).get(j);
+        if(dp[i][j]!=10001)
+        return dp[i][j];
+        int down = minn(i+1,j,triangle,dp,n);
+        int rig = minn(i+1,j+1, triangle,dp,n);
+        return dp[i][j] = triangle.get(i).get(j) + Math.min(down, rig);
+    }
+    public int minimumTotal(List<List<Integer>> triangle) {
+        int n = triangle.size();
+        int[][] dp = new int[n][n];
+        for(int i=0; i<n; i++) Arrays.fill(dp[i],10001);
+        return minn(0,0, triangle, dp,n);
+    
+    }
+}
