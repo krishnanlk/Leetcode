@@ -1,0 +1,19 @@
+class Solution {
+    public boolean canPartition(int[] nums) {
+        int n = nums.length;
+        int total = 0;
+        for (int i =0;i<n;i++)
+          total += nums[i];
+          if (total % 2 != 0) return false; 
+        int [][] dp = new int [n][total/2 +1];
+        return sums(0,nums, total/2,dp);
+    }
+    private boolean sums(int i,int[] nums ,int rem,int [][]dp){
+        if(rem == 0) return true;
+        if(i == nums.length || rem < 0) return false;
+        if(dp[i][rem] != 0) return dp[i][rem] == 1;
+        boolean take = sums(i+1, nums, rem - nums[i],dp) || sums(i+1, nums, rem,dp); 
+        dp[i][rem] = take ? 1: -1;
+        return take;
+    }
+}
